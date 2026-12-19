@@ -300,7 +300,33 @@ section.gift{padding:96px 34px 80px}
 .acc-name{display:block;font-size:14px;font-weight:700;color:#111;letter-spacing:.06em}
 .acc-num{display:block;margin-top:4px;font-size:13px;color:#55544f;font-variant-numeric:tabular-nums}
 .acc-copy{flex:none;border:1px solid #111;background:#111;color:#fff;font-family:var(--ko);font-size:12px;padding:7px 14px;border-radius:999px;cursor:pointer}
-.gift + .foot{position:relative}
+section.gb{padding:96px 24px 90px}
+.gb-lead{margin:26px 0 0;text-align:center;font-size:13.5px;color:#b9b8b3;letter-spacing:.04em}
+.gb-list{margin-top:34px;display:grid;gap:10px}
+.gb-empty{margin:0;padding:26px 10px;text-align:center;font-size:13px;color:#8d8c88;border:1px solid #2a2a29}
+.gb-item{border:1px solid #2a2a29;background:#141414;padding:18px 18px 14px}
+.gb-item p{margin:0;font-size:14px;line-height:1.8;color:#ecebe7;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.gb-foot{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:#8d8c88}
+.gb-foot b{color:#d6d5d0;font-weight:700;letter-spacing:.04em}
+.gb-foot time{margin-left:auto;font-family:var(--en);letter-spacing:.06em}
+.gb-x{border:0;background:none;color:#8d8c88;font-size:18px;line-height:1;padding:2px 4px;cursor:pointer}
+.gb-del{display:flex;gap:6px;margin-top:12px}
+.gb-del input{flex:1;min-width:0}
+.gb-del button{flex:none}
+.gb-more{display:block;margin:14px auto 0;background:none;border:1px solid #3a3a39;color:#d6d5d0;font-family:var(--ko);font-size:13px;padding:10px 26px;cursor:pointer}
+.gb-more[hidden]{display:none}
+.gb-form{margin-top:40px;display:grid;gap:14px}
+.gb-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.gb-form label{display:grid;gap:7px;font-size:12.5px;color:#b9b8b3;letter-spacing:.04em}
+.gb input,.gb textarea{width:100%;box-sizing:border-box;font:16px var(--ko);color:#f1f0ec;background:#141414;border:1px solid #3a3a39;padding:12px 13px;border-radius:0;outline:none;-webkit-appearance:none}
+.gb textarea{resize:vertical;min-height:110px;line-height:1.7}
+.gb input:focus,.gb textarea:focus{border-color:#d6d5d0}
+.gb input::placeholder,.gb textarea::placeholder{color:#6f6e6a}
+.gb-meta{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#8d8c88;margin-top:-6px}
+.gb-meta .err{color:#e8a49a}
+.gb-send,.gb-del button{background:#f1f0ec;color:#0d0d0d;border:0;font-family:var(--ko);font-size:14px;font-weight:700;letter-spacing:.06em;padding:15px;cursor:pointer}
+.gb-del button{font-size:12.5px;padding:0 14px}
+.gb-send:disabled{opacity:.5;cursor:default}
 .gift + .foot::before{content:"";position:absolute;top:0;left:34px;right:34px;height:1px;background:#e2e0da}
 .foot .ty{font-family:var(--en);font-style:italic;font-weight:300;font-size:42px}
 .foot .who{font-size:12px;letter-spacing:.4em;text-indent:.4em;margin-top:16px;color:#55544f}
@@ -588,6 +614,23 @@ section.gift{padding:96px 34px 80px}
     <div class="toast" id="accToast">계좌번호가 복사되었습니다</div>
   </section>
 
+  <!-- 방명록 (black) -->
+  <section class="band-sec k gb" id="guestbook">
+    <div class="reveal"><div class="cap">Guestbook</div><div class="sub">축하 한마디</div></div>
+    <p class="gb-lead reveal">두 사람에게 따뜻한 마음을 남겨 주세요.</p>
+    <div class="gb-list" id="gbList"><p class="gb-empty">메시지를 불러오는 중입니다…</p></div>
+    <button type="button" class="gb-more" id="gbMore" hidden>더 보기</button>
+    <form class="gb-form reveal" id="gbForm" autocomplete="off" novalidate>
+      <div class="gb-row">
+        <label>이름<input id="gbName" maxlength="20" placeholder="이름" required></label>
+        <label>비밀번호<input id="gbPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="숫자 4자리" required></label>
+      </div>
+      <label>축하 메시지<textarea id="gbMsg" maxlength="500" rows="4" placeholder="따뜻한 축하의 마음을 남겨 주세요" required></textarea></label>
+      <div class="gb-meta"><span id="gbHint">비밀번호는 글을 지울 때 사용됩니다.</span><span id="gbCount">0 / 500</span></div>
+      <button type="submit" class="gb-send" id="gbSend">축하 글 남기기</button>
+    </form>
+  </section>
+
   <footer class="foot w">
     <div class="ty reveal">Thank you</div>
     <div class="who reveal">이승윤 · 조은일</div>
@@ -674,6 +717,76 @@ section.gift{padding:96px 34px 80px}
     catch(e){ const ta=document.createElement('textarea'); ta.value=v; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
     const t=$('#accToast'); t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1600);
   }));
+  /* ---------- 방명록 (구글 시트) ---------- */
+  (function guestbook(){
+    const API = 'https://script.google.com/macros/s/AKfycbwSI27q1XmoX-Z25VIO8h669SsY7F2ktZsT8X4bp7_kfiyqbvvMuQYNHlhV37FLOsXG/exec';
+    const list = $('#gbList'), more = $('#gbMore'), form = $('#gbForm');
+    const nameI = $('#gbName'), pwI = $('#gbPw'), msgI = $('#gbMsg'), hint = $('#gbHint'), send = $('#gbSend');
+    let items = [], shown = 5;
+    const fmt = t => { const d = new Date(t); return isNaN(d) ? '' : d.getFullYear() + '. ' + String(d.getMonth()+1).padStart(2,'0') + '. ' + String(d.getDate()).padStart(2,'0'); };
+    const empty = txt => { list.innerHTML = ''; const p = document.createElement('p'); p.className = 'gb-empty'; p.textContent = txt; list.appendChild(p); more.hidden = true; };
+    function render(){
+      if(!items.length) return empty('첫 번째 축하 메시지를 남겨 주세요.');
+      list.innerHTML = '';
+      items.slice(0, shown).forEach(it => {
+        const box = document.createElement('div'); box.className = 'gb-item';
+        const p = document.createElement('p'); p.textContent = it.msg;
+        const f = document.createElement('div'); f.className = 'gb-foot';
+        const b = document.createElement('b'); b.textContent = it.name;
+        const tm = document.createElement('time'); tm.textContent = fmt(it.t);
+        const x = document.createElement('button'); x.type = 'button'; x.className = 'gb-x'; x.setAttribute('aria-label', '글 삭제'); x.textContent = '×';
+        x.addEventListener('click', () => {
+          if(box.querySelector('.gb-del')) return;
+          const row = document.createElement('div'); row.className = 'gb-del';
+          const i = document.createElement('input'); i.type = 'password'; i.inputMode = 'numeric'; i.maxLength = 4; i.placeholder = '비밀번호 4자리';
+          const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = '삭제';
+          ok.addEventListener('click', async () => {
+            if(!/^\d{4}$/.test(i.value)){ i.focus(); return; }
+            ok.disabled = true; ok.textContent = '삭제 중';
+            try{
+              const r = await post({action:'del', id:it.id, pw:i.value});
+              if(r.ok){ items = items.filter(z => z.id !== it.id); render(); }
+              else { ok.disabled = false; ok.textContent = '삭제'; i.value = ''; i.placeholder = r.err === 'pw' ? '비밀번호가 달라요' : '다시 시도해 주세요'; i.focus(); }
+            }catch(e){ ok.disabled = false; ok.textContent = '삭제'; i.placeholder = '다시 시도해 주세요'; }
+          });
+          row.append(i, ok); box.appendChild(row); i.focus();
+        });
+        f.append(b, tm, x); box.append(p, f); list.appendChild(box);
+      });
+      more.hidden = items.length <= shown;
+    }
+    async function post(body){
+      const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)});
+      return r.json();
+    }
+    async function load(){
+      try{
+        const ctl = new AbortController(), tid = setTimeout(() => ctl.abort(), 12000);
+        const r = await fetch(API, {signal:ctl.signal}); clearTimeout(tid);
+        const d = await r.json();
+        items = (d.items || []).filter(z => z && z.msg); render();
+      }catch(e){ empty('방명록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.'); }
+    }
+    more.addEventListener('click', () => { shown += 5; render(); });
+    msgI.addEventListener('input', () => { $('#gbCount').textContent = msgI.value.length + ' / 500'; });
+    const say = (t, err) => { hint.textContent = t; hint.className = err ? 'err' : ''; };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = nameI.value.trim(), pw = pwI.value, msg = msgI.value.trim();
+      if(!name){ say('이름을 적어 주세요.', 1); return nameI.focus(); }
+      if(!/^\d{4}$/.test(pw)){ say('비밀번호는 숫자 4자리로 적어 주세요.', 1); return pwI.focus(); }
+      if(!msg){ say('축하 메시지를 적어 주세요.', 1); return msgI.focus(); }
+      send.disabled = true; send.textContent = '남기는 중…';
+      try{
+        const r = await post({action:'add', name, pw, msg});
+        if(!r.ok) throw 0;
+        form.reset(); $('#gbCount').textContent = '0 / 500'; say('축하 메시지가 남겨졌어요. 고맙습니다!');
+        shown = Math.max(shown, 5); await load();
+      }catch(err){ say('저장하지 못했어요. 잠시 후 다시 눌러 주세요.', 1); }
+      send.disabled = false; send.textContent = '축하 글 남기기';
+    });
+    load();
+  })();
   intro.addEventListener('click', openIntro);
   intro.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openIntro(); }});
   if(new URLSearchParams(location.search).get('open')==='1') setTimeout(openIntro, 1200);
