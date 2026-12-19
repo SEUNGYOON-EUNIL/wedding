@@ -344,6 +344,11 @@ section.snap>*{position:relative}
 .snap-btn.open small{display:none}
 .snap-status{margin:14px 0 0;min-height:1.6em;font-size:12.5px;color:#55544f}
 .snap-status.err{color:#b4533f}
+section.firstpage{padding:96px 24px 90px;text-align:center}
+.firstpage .cap{font-size:clamp(28px,8.6vw,40px);white-space:nowrap}
+.fp-msg{margin:26px 0 0;font-size:17px;line-height:1.9;letter-spacing:.06em;color:#f1f0ec}
+.fp-photo{margin:38px auto 0;max-width:420px}
+.fp-photo img{display:block;width:100%;height:auto;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
 .snap + .foot{position:relative}
 .snap + .foot::before{content:"";position:absolute;top:0;left:34px;right:34px;height:1px;background:#e2e0da}
 .contact{text-align:center}
@@ -723,6 +728,13 @@ section.contact-sec{padding:96px 34px 90px;background:#f1f1f1 url("img/i02_10197
     <button type="button" class="snap-btn reveal" id="snapBtn" disabled>사진 · 영상 올리기 <small>5월 22일 OPEN</small></button>
     <p class="snap-status" id="snapStatus" aria-live="polite"></p>
    </div>
+  </section>
+
+  <!-- 우리의 첫 페이지 (black) -->
+  <section class="band-sec k firstpage">
+    <div class="reveal"><div class="cap">Our First Page</div></div>
+    <p class="fp-msg reveal" style="--d:.1s">우리의 첫 페이지를<br>함께 열어주세요</p>
+    <figure class="fp-photo reveal" style="--d:.2s"><img src="img/firstpage.jpg" alt="Our Wedding Day 2027.05.22 피켓을 든 승윤과 은일" loading="lazy" decoding="async"></figure>
   </section>
 
   <footer class="foot w">
