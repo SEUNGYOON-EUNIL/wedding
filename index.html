@@ -765,7 +765,7 @@ section.gb{padding:96px 24px 90px}
         const r = await fetch(API, {signal:ctl.signal}); clearTimeout(tid);
         const d = await r.json();
         items = (d.items || []).filter(z => z && z.msg); render();
-      }catch(e){ empty('방명록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.'); }
+      }catch(e){ empty(/github\.io$/.test(location.hostname) ? '방명록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.' : '미리보기 화면에서는 방명록이 열리지 않아요. 청첩장 주소(seungyoon-eunil.github.io/wedding)에서 확인해 주세요.'); }
     }
     more.addEventListener('click', () => { shown += 5; render(); });
     msgI.addEventListener('input', () => { $('#gbCount').textContent = msgI.value.length + ' / 500'; });
