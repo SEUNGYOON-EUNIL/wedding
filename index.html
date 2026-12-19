@@ -94,7 +94,8 @@ symbol path{vector-effect:non-scaling-stroke}
 .intro.open .pl{transform:rotateY(-128deg)}
 .intro.open .pr{transform:rotateY(128deg)}
 .intro.out .inner,.intro.out .eshadow{opacity:0;transition:opacity 1.4s ease}
-.intro.out .panel{opacity:0;transition:opacity 1s ease .5s}
+.intro.out .panel .face{opacity:0;transition:opacity 1s ease .5s}
+.panel .face{will-change:opacity}
 .orig{transition:opacity .25s ease}
 .intro.near .orig{opacity:0}
 .cv-text{position:absolute;left:0;right:0;bottom:max(30px,env(safe-area-inset-bottom));text-align:center;color:#2b2b2b;transition:opacity .4s ease;pointer-events:none}
