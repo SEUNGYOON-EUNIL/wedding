@@ -769,7 +769,7 @@ section.contact-sec{padding:96px 34px 40px}
     const t=$('#accToast'); t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1600);
   }));
   /* ---------- 신랑·신부 연락처 ---------- */
-  const PHONE = { groom: '', bride: '' };   // 예: '010-1234-5678'
+  const PHONE = { groom: '010-5614-9352', bride: '010-4807-8872' };   // 예: '010-1234-5678'
   document.querySelectorAll('[data-tel],[data-sms]').forEach(a => {
     const n = (PHONE[a.dataset.tel || a.dataset.sms] || '').replace(/[^0-9+]/g, '');
     if(!n){ a.classList.add('off'); return; }
