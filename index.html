@@ -315,6 +315,14 @@ section.gb{padding:96px 24px 90px}
 .gb-del button{flex:none}
 .gb-more{display:block;margin:14px auto 0;background:none;border:1px solid #3a3a39;color:#d6d5d0;font-family:var(--ko);font-size:13px;padding:10px 26px;cursor:pointer}
 .gb-more[hidden]{display:none}
+.bgm-btn{position:fixed;top:14px;right:max(14px,calc((100vw - 520px)/2 + 14px));z-index:80;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(13,13,13,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:2.5px;cursor:pointer;padding:0;opacity:0;transition:opacity .8s ease}
+.bgm-btn.show{opacity:1}
+.bgm-btn[hidden]{display:none}
+.bgm-btn span{width:2px;height:4px;background:#fff;border-radius:1px}
+.bgm-btn.on span{animation:eq 1.1s ease-in-out infinite}
+.bgm-btn.on span:nth-child(2){animation-delay:-.3s}.bgm-btn.on span:nth-child(3){animation-delay:-.6s}.bgm-btn.on span:nth-child(4){animation-delay:-.9s}
+.bgm-btn:not(.on)::after{content:"";position:absolute;width:22px;height:1.5px;background:#fff;transform:rotate(-45deg)}
+@keyframes eq{0%,100%{height:4px}50%{height:13px}}
 .gb-form{margin-top:40px;display:grid;gap:14px}
 .gb-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .gb-form label{display:grid;gap:7px;font-size:12.5px;color:#b9b8b3;letter-spacing:.04em}
@@ -446,6 +454,10 @@ section.gb{padding:96px 24px 90px}
     </div>
   </div>
 </div>
+
+<!-- 배경 음악 -->
+<audio id="bgm" src="music.mp3" loop preload="auto" playsinline></audio>
+<button type="button" class="bgm-btn" id="bgmBtn" aria-label="배경 음악 켜기" aria-pressed="false" hidden><span></span><span></span><span></span><span></span></button>
 
 <!-- =========== 본문 =========== -->
 <main class="app" id="app">
@@ -674,6 +686,7 @@ section.gb{padding:96px 24px 90px}
   const wait = ms => new Promise(r => setTimeout(r, ms));
   async function openIntro(){
     if(opened) return; opened = true;
+    bgmStart();
     window.scrollTo(0,0);
     $('#heroImg').style.opacity = '0';
     // 1) 봉투가 화면 가운데로 다가옴
@@ -717,6 +730,40 @@ section.gb{padding:96px 24px 90px}
     catch(e){ const ta=document.createElement('textarea'); ta.value=v; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
     const t=$('#accToast'); t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1600);
   }));
+  /* ---------- 배경 음악 ---------- */
+  const bgm = $('#bgm'), bgmBtn = $('#bgmBtn');
+  let actx = null, gain = null, bgmOn = false;
+  const VOL = .45;
+  function fadeTo(v, sec){
+    if(gain){ const n = actx.currentTime; gain.gain.cancelScheduledValues(n); gain.gain.setValueAtTime(gain.gain.value, n); gain.gain.linearRampToValueAtTime(v, n + sec); }
+    else { const from = bgm.volume, t0 = performance.now(); (function step(now){ const k = Math.min(1,(now - t0)/(sec*1000)); try{ bgm.volume = from + (v - from)*k; }catch(e){} if(k < 1) requestAnimationFrame(step); })(t0); }
+  }
+  function setBtn(on){ bgmOn = on; bgmBtn.classList.toggle('on', on); bgmBtn.setAttribute('aria-pressed', on); bgmBtn.setAttribute('aria-label', on ? '배경 음악 끄기' : '배경 음악 켜기'); }
+  function bgmPlay(){
+    try{
+      if(!actx){
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(AC){ actx = new AC(); gain = actx.createGain(); gain.gain.value = 0; actx.createMediaElementSource(bgm).connect(gain).connect(actx.destination); }
+        else { bgm.volume = 0; }
+      }
+      if(actx && actx.state === 'suspended') actx.resume();
+    }catch(e){ actx = null; gain = null; }
+    const p = bgm.play();
+    setBtn(true); fadeTo(VOL, 3);
+    if(p && p.catch) p.catch(() => setBtn(false));
+  }
+  function bgmStart(){
+    bgmBtn.hidden = false;
+    setTimeout(() => bgmBtn.classList.add('show'), 600);
+    bgmPlay();
+  }
+  bgmBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    if(bgmOn){ setBtn(false); fadeTo(0, .6); setTimeout(() => { if(!bgmOn) bgm.pause(); }, 650); }
+    else bgmPlay();
+  });
+  document.addEventListener('visibilitychange', () => { if(document.hidden && bgmOn) bgm.pause(); else if(!document.hidden && bgmOn) bgm.play().catch(()=>setBtn(false)); });
+
   /* ---------- 방명록 (구글 시트) ---------- */
   (function guestbook(){
     const API = 'https://script.google.com/macros/s/AKfycbwSI27q1XmoX-Z25VIO8h669SsY7F2ktZsT8X4bp7_kfiyqbvvMuQYNHlhV37FLOsXG/exec';
