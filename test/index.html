@@ -177,9 +177,13 @@ section.band-sec{padding:104px 30px}
 .greet-lead{font-size:18px;line-height:1.75;text-align:center;color:#111;margin-top:34px;letter-spacing:.02em;font-weight:700}
 .greet .poem{text-align:center;font-size:14.5px;line-height:2.25;color:#3a3936;margin-top:44px}
 .greet .poem p+p{margin-top:26px}
-.greet .verse{font-size:15.5px;color:#111;line-height:2;padding-bottom:28px;border-bottom:1px solid #e2e0da;margin:0 24px}
-.greet .verse span{display:block;margin-top:10px;font-size:11.5px;letter-spacing:.2em;color:#8a8984}
-.greet .verse + p{margin-top:32px}
+.greet .verse{position:relative;font-size:16px;font-weight:700;color:#111;line-height:2;margin:0 6px;padding:40px 20px 30px;background:#f2f0ea;border:1px solid #cfccc3;box-shadow:0 10px 24px -16px rgba(0,0,0,.28)}
+.greet .verse::before{content:"";position:absolute;inset:6px;border:1px solid #dedbd2;pointer-events:none}
+.greet .verse::after{content:"\201C";position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:52px;height:52px;line-height:70px;border-radius:50%;background:#111;color:#f2f0ea;font-family:var(--en);font-size:44px;text-align:center}
+.greet .verse span{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;font-size:11.5px;font-weight:400;letter-spacing:.2em;color:#6f6e6a}
+.greet .verse span::before,.greet .verse span::after{content:"";width:26px;height:1px;background:#a9a69d}
+.greet .verse + p{margin-top:40px}
+.greet .poem .verse{margin-top:30px}
 .family{margin:46px auto 0;padding:30px 10px 0;border-top:1px solid #e2e0da;max-width:320px;display:grid;grid-template-columns:auto auto auto;justify-content:center;column-gap:8px;row-gap:18px;align-items:baseline}
 .family p{display:contents}
 .family .par{text-align:right}
