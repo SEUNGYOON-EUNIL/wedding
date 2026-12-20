@@ -360,17 +360,20 @@ section.firstpage>*{position:relative;z-index:1}
 .snap + .foot{position:relative}
 .snap + .foot::before{content:"";position:absolute;top:0;left:34px;right:34px;height:1px;background:#e2e0da}
 .contact{text-align:center}
-section.contact-sec{padding:96px 34px 90px;background:#f1f1f1 url("img/i02_10197790.jpg") center/cover no-repeat}
-.ct-gap{height:44px}
+section.contact-sec{padding:72px 18px 64px;background:#f1f1f1 url("img/i02_10197790.jpg") center/cover no-repeat}
+.ct-gap{height:30px}
 .contact-sec .sub{color:#3a3936}
 .contact-sec .cap{font-size:clamp(28px,8.6vw,40px);white-space:nowrap}
-.ct+.ct{margin-top:64px}
+.ct-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.ct-frame{position:relative;width:100%;max-width:190px;margin:0 auto;aspect-ratio:520/584;filter:drop-shadow(0 8px 12px rgba(60,45,20,.25))}
+.ct-photo{position:absolute;left:21%;top:16.6%;width:57%;height:64.8%;object-fit:cover}
+.ct-fr{position:absolute;inset:0;width:100%;height:100%}
 .ct-face{display:block;width:min(260px,68vw);aspect-ratio:1;height:auto;margin:0 auto;border-radius:50%;object-fit:cover;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
-.ct-name{display:inline-flex;align-items:baseline;gap:8px;margin-top:26px;padding:0 14px 10px;border-bottom:1px dashed #6f6e6a;font-size:19px;font-weight:700;letter-spacing:.1em;color:#111}
-.ct-name i{font-family:var(--en);font-style:italic;font-weight:400;font-size:17px;letter-spacing:.02em;color:#3a3936}
+.ct-name{display:inline-flex;align-items:baseline;gap:8px;margin-top:16px;padding:0 6px 8px;border-bottom:1px dashed #6f6e6a;font-size:16px;white-space:nowrap;font-weight:700;letter-spacing:.1em;color:#111}
+.ct-name i{font-family:var(--en);font-style:italic;font-weight:400;font-size:14px;letter-spacing:.02em;color:#3a3936}
 .ct-name .dash{font-weight:300;color:#6f6e6a}
-.ct-btns{display:flex;justify-content:center;gap:26px;margin-top:18px}
-.ct-btn{width:44px;height:44px;border-radius:50%;border:1px solid #3a3936;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#1e1d1b;transition:background .25s,color .25s,border-color .25s}
+.ct-btns{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.ct-btn{width:42px;height:42px;border-radius:50%;border:1px solid #3a3936;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#1e1d1b;transition:background .25s,color .25s,border-color .25s}
 .ct-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 .ct-btn:active{background:#111;border-color:#111;color:#fff}
 .ct-btn.off{opacity:.35;pointer-events:none}
@@ -576,8 +579,9 @@ section.contact-sec{padding:96px 34px 90px;background:#f1f1f1 url("img/i02_10197
     <div class="contact">
       <div class="reveal"><div class="cap">Groom &amp; Bride</div><div class="sub">우리 결혼합니다</div></div>
       <div class="ct-gap"></div>
+      <div class="ct-row">
       <div class="ct">
-        <img class="ct-face" src="img/i04_c610e9f1.jpg" alt="신랑 이승윤">
+        <div class="ct-frame"><img class="ct-photo" src="img/groom_f.jpg" alt="신랑 이승윤"><img class="ct-fr" src="img/frame_gold.png" alt=""></div>
         <div class="ct-name"><i>* groom</i><span class="dash">–</span>이승윤</div>
         <div class="ct-btns">
           <a class="ct-btn" data-tel="groom" aria-label="신랑에게 전화하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12.4 12.4 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></a>
@@ -585,12 +589,13 @@ section.contact-sec{padding:96px 34px 90px;background:#f1f1f1 url("img/i02_10197
         </div>
       </div>
       <div class="ct">
-        <img class="ct-face" src="img/i05_2df590a8.jpg" alt="신부 조은일">
+        <div class="ct-frame"><img class="ct-photo" src="img/bride_f.jpg" alt="신부 조은일"><img class="ct-fr" src="img/frame_gold.png" alt=""></div>
         <div class="ct-name"><i>* bride</i><span class="dash">–</span>조은일</div>
         <div class="ct-btns">
           <a class="ct-btn" data-tel="bride" aria-label="신부에게 전화하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12.4 12.4 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></a>
           <a class="ct-btn" data-sms="bride" aria-label="신부에게 문자 보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12h-17z"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></a>
         </div>
+      </div>
       </div>
     </div>
   </section>
