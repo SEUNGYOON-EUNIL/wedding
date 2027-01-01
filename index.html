@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://seungyoon-eunil.github.io/wedding/og.jpg">
-<link rel="preload" as="image" href="img/i07_8f118a3b.jpg">
+<link rel="preload" as="image" href="img/cover_seungyoon.jpg">
 <link rel="preload" as="image" href="img/i03_4d614dae.jpg">
 <link rel="preload" as="image" href="img/i06_d59f8ba8.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -792,7 +792,7 @@ section.contact-sec{padding:72px 18px 64px;background:#f1f1f1 url("img/i02_10197
   root.classList.add('locked');
 
   /* ---------- 첫 장면: 다가오고 → 양쪽으로 열리고 → 본문 ---------- */
-  const COVER = 'img/i07_8f118a3b.jpg';
+  const COVER = 'img/cover_seungyoon.jpg';
   document.querySelectorAll('.cvsrc').forEach(e => e.style.setProperty('--src', `url("${COVER}")`));
   $('#heroImg').src = HERO; $('#icardImg').src = HERO;
   const stage = $('#stage'), envEl = $('#env'), icard = $('#icard');
@@ -814,8 +814,8 @@ section.contact-sec{padding:72px 18px 64px;background:#f1f1f1 url("img/i02_10197
     window.scrollTo(0,0);
     $('#heroImg').style.opacity = '0';
     // 1) 봉투가 화면 가운데로 다가옴
-    // 이름(SENGYOON and EUNIL)이 화면 가운데로 오도록, 이름이 화면 폭에 꽉 차는 크기까지 다가옴
-    const {W, H, sc, t} = geo, NX = 642, NY = 636, k = Math.min(2.5, (W*.9/sc)/440);
+    // 이름(SEUNGYOON and EUNIL)이 화면 가운데로 오도록, 이름이 화면 폭에 꽉 차는 크기까지 다가옴
+    const {W, H, sc, t} = geo, NX = 615, NY = 636, k = Math.min(2.5, (W*.9/sc)/440);
     const cx = (W/2)/sc, cy = (H/2 - t)/sc;
     const Tx = cx - 476 - k*(NX - 476), Ty = cy - 822 - k*(NY - 822);
     envEl.style.transform = `translate(${Tx}px,${Ty}px) scale(${k})`;
